@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there an infinite",
+      "id": "set",
+      "lean_fragment": "∃ A : Set ℕ, A.Infinite ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n \\in A} \\frac{1}{n!}",
+      "id": "series",
+      "lean_fragment": "∑' n : A, (1 : ℝ) / (Nat.factorial n.val : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is algebraic",
+      "id": "value",
+      "lean_fragment": "IsAlgebraic ℚ (factorialSubsum419523 A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-92c2aa0f991cb2c5441dc800c0e990d6d7b4d611",
+  "reading": {
+    "en": {
+      "contribution": "One algebraic irrational value would settle the existence question. A negative answer would establish transcendence for every infinite choice of indices.",
+      "credit": "Sam posed this question on MathOverflow in April 2022. Timothy Chow discusses the limitations of criteria based on rapid growth in the comments.",
+      "motivation": "Taking every index gives Euler’s number. How much can the arithmetic nature of the sum change when infinitely many terms are omitted?",
+      "statement": "Does there exist an infinite set $A\\subseteq\\mathbb N$ for which $\\sum_{n\\in A}1/n!$ is algebraic over $\\mathbb Q$?",
+      "title": "Can an infinite subseries of reciprocal factorials have an algebraic sum?"
+    },
+    "zh": {
+      "contribution": "只要找到一个代数无理数作为这样的和，就能肯定回答原问。否定回答则意味着每个无限子级数的和都是超越数。",
+      "credit": "Sam 于 2022 年 4 月在 MathOverflow 提出此问。Timothy Chow 在评论中讨论了依赖快速增长的判别法的局限。",
+      "motivation": "取所有下标时，和是自然对数的底数。如果舍去无穷多项，和的算术性质会有什么变化？",
+      "statement": "是否存在无限集 $A\\subseteq\\mathbb N$，使得 $\\sum_{n\\in A}1/n!$ 是有理数域 $\\mathbb Q$ 上的代数数？",
+      "title": "阶乘倒数的无限子级数的和能是代数数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-224654-4657-AlgebraicInfiniteReciprocalFactorialSubsumExists",
+  "review_scope": {
+    "boundary_cases": "Finite sets are excluded. Membership of zero has no effect on irrationality or algebraicity because its term is one.",
+    "correspondence": {
+      "conclusion": "One algebraic irrational value would settle the existence question. A negative answer would establish transcendence for every infinite choice of indices.",
+      "correspondence": "The sum runs over the subtype of members of the set, each occurring exactly once. Absolute convergence ensures that the real infinite sum has its usual value. An existential quantifier binds the set and the conjunction requires both infinitude and algebraicity over the rationals.",
+      "definitions": "Natural numbers include zero. For $A\\subseteq\\mathbb N$ put $x_A=\\sum_{n\\in A}1/n!$. Every such real series converges absolutely by comparison with the series for $e$. Adding or deleting the index zero changes the sum by an integer. Algebraic means a root of a nonzero polynomial with rational coefficients.",
+      "hypotheses": "Infinite subsets of the natural numbers, with no restriction on gaps or density.",
+      "reviewer": "site-review-cS-cg-N0XSS8wbmw37em3CIfHdDI6WqtV8_i1elx0_w",
+      "scope": "Finite sets are excluded. Membership of zero has no effect on irrationality or algebraicity because its term is one.",
+      "source_statement": "Does there exist an infinite set $A\\subseteq\\mathbb N$ for which $\\sum_{n\\in A}1/n!$ is algebraic over $\\mathbb Q$?"
+    },
+    "dependencies": "Natural factorials, real infinite sums over subtypes, irrational real numbers and algebraicity over the rationals.",
+    "domains": "Infinite subsets of the natural numbers, with no restriction on gaps or density.",
+    "nonvacuity": "The full set of natural numbers is an admissible index set and gives the exponential series at one.",
+    "preparer": "site-publication-92c2aa0f991cb2c5441dc800c0e990d6d7b4d611",
+    "reviewer": "site-review-cS-cg-N0XSS8wbmw37em3CIfHdDI6WqtV8_i1elx0_w",
+    "source_sha256": "205985f39676bcb884cd8bf8217458defcfebba42e355a0c37aa74fbb2535a74",
+    "target_digest": "f8a49077ea5758c5ee432447fd09f80b1560805159f04478b4d33c1b07ed82bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sam"
+    ],
+    "locator": "MathOverflow question 419523, first revision, paragraph two, question on algebraicity",
+    "path": "README.md",
+    "prior_credit": "Sam posed this question on MathOverflow in April 2022. Timothy Chow discusses the limitations of criteria based on rapid growth in the comments.",
+    "revision": "92c2aa0f991cb2c5441dc800c0e990d6d7b4d611",
+    "sha256": "205985f39676bcb884cd8bf8217458defcfebba42e355a0c37aa74fbb2535a74"
+  },
+  "source_digest": "205985f39676bcb884cd8bf8217458defcfebba42e355a0c37aa74fbb2535a74",
+  "sources": {
+    "README.md": {
+      "sha256": "205985f39676bcb884cd8bf8217458defcfebba42e355a0c37aa74fbb2535a74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Real.Irrational\nimport Mathlib.RingTheory.Algebraic.Defs\nimport Mathlib.Topology.Algebra.InfiniteSum.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Data.Nat.Factorial.Basic\n\nnoncomputable def factorialSubsum419523 (A : Set ℕ) : ℝ :=\n  ∑' n : A, (1 : ℝ) / (Nat.factorial n.val : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : Set ℕ, A.Infinite ∧ IsAlgebraic ℚ (factorialSubsum419523 A)\n",
+    "state": "preparing",
+    "target_digest": "f8a49077ea5758c5ee432447fd09f80b1560805159f04478b4d33c1b07ed82bb"
+  },
+  "target_id": "proposition"
+}

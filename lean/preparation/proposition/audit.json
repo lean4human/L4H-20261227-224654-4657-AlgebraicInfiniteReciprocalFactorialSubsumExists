@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero and one factorial terms are integers. Adding or removing either term has no effect on rationality or algebraicity.",
+      "clause": "set",
+      "conclusion": "The proposed witness is an arbitrary infinite subset of the naturals.",
+      "definitions": "The sum takes the real reciprocal of the natural factorial at each selected natural index.",
+      "dependencies": "The underlying series is the same convergent real subtype sum. Algebraicity is over the rationals, while the irrationality result excludes only the rational subclass.",
+      "hypotheses": "Infinitude applies to the membership set and no growth condition restricts the selected indices.",
+      "nonvacuity": "The nonnegative subseries converges, bounded by the complete exponential series, and every infinite support has a strictly positive tail.",
+      "quantifiers": "The target asks whether there exists an infinite set of natural indices.",
+      "scope_and_credit": "The original post asks the existential question. The later comments give partial comparisons and no answer to the full question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and one factorial terms are integers. Adding or removing either term has no effect on rationality or algebraicity.",
+      "clause": "series",
+      "conclusion": "The real summation over the selected subtype gives exactly the reciprocal factorial subsum.",
+      "definitions": "The sum takes the real reciprocal of the natural factorial at each selected natural index.",
+      "dependencies": "The underlying series is the same convergent real subtype sum. Algebraicity is over the rationals, while the irrationality result excludes only the rational subclass.",
+      "hypotheses": "Infinitude applies to the membership set and no growth condition restricts the selected indices.",
+      "nonvacuity": "The nonnegative subseries converges, bounded by the complete exponential series, and every infinite support has a strictly positive tail.",
+      "quantifiers": "The target asks whether there exists an infinite set of natural indices.",
+      "scope_and_credit": "The original post asks the existential question. The later comments give partial comparisons and no answer to the full question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and one factorial terms are integers. Adding or removing either term has no effect on rationality or algebraicity.",
+      "clause": "value",
+      "conclusion": "The sum itself is required to be algebraic over the rational field.",
+      "definitions": "The sum takes the real reciprocal of the natural factorial at each selected natural index.",
+      "dependencies": "The underlying series is the same convergent real subtype sum. Algebraicity is over the rationals, while the irrationality result excludes only the rational subclass.",
+      "hypotheses": "Infinitude applies to the membership set and no growth condition restricts the selected indices.",
+      "nonvacuity": "The nonnegative subseries converges, bounded by the complete exponential series, and every infinite support has a strictly positive tail.",
+      "quantifiers": "The target asks whether there exists an infinite set of natural indices.",
+      "scope_and_credit": "The original post asks the existential question. The later comments give partial comparisons and no answer to the full question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0efd6f00803a809a9e254fd1d821b36d94d37d180a13bcba4fb822bd8b4ae18",
+  "repository": "lean4human/L4H-20261227-224654-4657-AlgebraicInfiniteReciprocalFactorialSubsumExists",
+  "reviewer_operation": "site-review-cS-cg-N0XSS8wbmw37em3CIfHdDI6WqtV8_i1elx0_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Lean proposition existentially binds the infinite support and checks whether the same convergent real value is algebraic over the rationals. The source does not restrict density or growth of the support.",
+  "source_digest": "205985f39676bcb884cd8bf8217458defcfebba42e355a0c37aa74fbb2535a74",
+  "target_id": "proposition"
+}
