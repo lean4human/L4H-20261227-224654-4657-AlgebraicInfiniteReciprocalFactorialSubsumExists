@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-224654-4657-AlgebraicInfiniteReciprocalFactorialSubsumExists",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f8a49077ea5758c5ee432447fd09f80b1560805159f04478b4d33c1b07ed82bb",
+      "source": {
+        "revision": "92c2aa0f991cb2c5441dc800c0e990d6d7b4d611",
+        "path": "README.md",
+        "sha256": "205985f39676bcb884cd8bf8217458defcfebba42e355a0c37aa74fbb2535a74",
+        "authors": [
+          "Sam"
+        ],
+        "locator": "MathOverflow question 419523, first revision, paragraph two, question on algebraicity",
+        "prior_credit": "Sam posed this question on MathOverflow in April 2022. Timothy Chow discusses the limitations of criteria based on rapid growth in the comments."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an infinite set $A\\subseteq\\mathbb N$ for which $\\sum_{n\\in A}1/n!$ is algebraic over $\\mathbb Q$?",
+          "title": "Can an infinite subseries of reciprocal factorials have an algebraic sum?",
+          "value": "One algebraic irrational value would settle the existence question. A negative answer would establish transcendence for every infinite choice of indices."
+        },
+        "zh": {
+          "statement": "是否存在无限集 $A\\subseteq\\mathbb N$，使得 $\\sum_{n\\in A}1/n!$ 是有理数域 $\\mathbb Q$ 上的代数数？",
+          "title": "阶乘倒数的无限子级数的和能是代数数吗？",
+          "value": "只要找到一个代数无理数作为这样的和，就能肯定回答原问。否定回答则意味着每个无限子级数的和都是超越数。"
+        }
+      }
+    }
+  }
 }
